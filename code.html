@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alfan Zuhdi Assyura | Back-End Developer &amp; Data Analyst</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;600;700&amp;family=Geist:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#0f172a",
+                      "on-secondary-container": "#b0b2ff",
+                      "surface-bright": "#2c3a4c",
+                      "on-surface": "#d4e4fa",
+                      "on-tertiary-fixed": "#151b2d",
+                      "on-primary-container": "#798098",
+                      "on-tertiary": "#2a3043",
+                      "surface": "#051424",
+                      "surface-container": "#122131",
+                      "on-error": "#690005",
+                      "on-background": "#d4e4fa",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary": "#1000a9",
+                      "inverse-surface": "#d4e4fa",
+                      "tertiary-container": "#111729",
+                      "tertiary": "#c0c6de",
+                      "inverse-on-surface": "#233143",
+                      "on-primary": "#283044",
+                      "surface-variant": "#273647",
+                      "tertiary-fixed": "#dce1fb",
+                      "secondary": "#c0c1ff",
+                      "primary-fixed": "#dae2fd",
+                      "on-surface-variant": "#c6c6cd",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-dim": "#051424",
+                      "on-tertiary-container": "#7b8097",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "outline-variant": "#45464d",
+                      "surface-container-low": "#0d1c2d",
+                      "on-secondary-fixed": "#07006c",
+                      "surface-container-lowest": "#010f1f",
+                      "background": "#051424",
+                      "inverse-primary": "#565e74",
+                      "primary": "#bec6e0",
+                      "surface-container-highest": "#273647",
+                      "on-primary-fixed": "#131b2e",
+                      "on-tertiary-fixed-variant": "#40465a",
+                      "error-container": "#93000a",
+                      "surface-tint": "#bec6e0",
+                      "outline": "#909097",
+                      "secondary-container": "#3131c0",
+                      "tertiary-fixed-dim": "#c0c6de",
+                      "secondary-fixed": "#e1e0ff",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "surface-container-high": "#1c2b3c",
+                      "primary-fixed-dim": "#bec6e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "stack-md": "16px",
+                      "section-gap": "120px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Sora"],
+                      "label-md": ["Geist"],
+                      "display-lg": ["Sora"],
+                      "display-lg-mobile": ["Sora"],
+                      "code": ["Geist"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Sora"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .glow-button {
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        .section-padding {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+        .nav-dot::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background-color: #6366F1;
+            margin: 4px auto 0;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-secondary/30 selection:text-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/50 dark:bg-surface/50 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<a class="font-headline-sm text-headline-sm font-bold text-on-surface" href="#">Alfan Zuhdi Assyura</a>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-body-md text-body-md text-primary font-bold after:content-[''] after:block after:w-1 after:h-1 after:bg-primary after:mx-auto after:rounded-full" href="#home">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<a class="hidden md:block px-6 py-2 bg-[#6366F1] text-white font-bold rounded-lg hover:brightness-110 hover:-translate-y-1 transition-all duration-300 active:scale-95" href="#">Download CV</a>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden" id="home">
+
+<div class="relative z-10 max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-stack-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+<span class="flex h-2 w-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-secondary uppercase">Available for Hire</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+                    Turning Data into Insights <span class="text-[#6366F1]">Systems into Solutions
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Hi, I'm Alfan Zuhdi Assyura. A System Implementor, Data Analyst, and IT Professional passionate about transforming business processes into efficient digital solutions. I specialize in system implementation, data analytics, business intelligence, and IT support to help organizations make smarter, data-driven decisions.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<a class="px-8 py-4 bg-[#6366F1] text-white font-bold rounded-xl glow-button" href="https://www.linkedin.com/in/alfanzuhdiassyura/">
+                        View My Resume
+                    </a>
+<a class="px-8 py-4 border border-[#6366F1] text-[#6366F1] font-bold rounded-xl hover:bg-[#6366F1]/10 transition-all active:scale-95" href="https://api.whatsapp.com/send/?phone=62895328239446&text&type=phone_number&app_absent=0">
+                        Let's Talk
+                    </a>
+</div>
+</div>
+<div class="hidden lg:block relative">
+<div class="relative z-10 w-full aspect-square glass-card rounded-[2rem] overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional and sleek portrait of a male developer in a dark, tech-inspired studio environment. The lighting features Electric Indigo rim lights and soft fill, emphasizing technical expertise and modern minimalism. The background shows blurred out lines of code and abstract data visualizations, creating a high-end portfolio aesthetic consistent with the midnight blue and indigo color scheme." src="profile.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-40"></div>
+</div>
+<!-- Decorative elements -->
+<div class="absolute -top-6 -right-6 w-32 h-32 bg-secondary/20 blur-3xl rounded-full"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/10 blur-3xl rounded-full"></div>
+</div>
+</div>
+</header>
+<!-- About Me Section -->
+<section class="section-padding bg-surface-container-low" id="about">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center">
+<span class="font-headline-md text-headline-md text-secondary block">Laravel</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Backend Core</span>
+</div>
+<div class="glass-card p-6 rounded-2xl mt-8 flex flex-col items-center justify-center text-center">
+<span class="font-headline-md text-headline-md text-primary block">Python</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Data Engine</span>
+</div>
+</div>
+</div>
+<div class="space-y-stack-md order-1 lg:order-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">More Than a Job Title</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Throughout my career, I've worked across logistics, procurement, IT support, data analytics, and system implementation. Each role has strengthened a different aspect of my expertise—from understanding business operations to implementing technology that improves them.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant/80">
+                        Today, I focus on helping organizations streamline processes, leverage data for better decisions, and successfully adopt digital solutions.
+                    </p>
+<div class="flex gap-stack-md pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#6366F1]">terminal</span>
+<span class="font-label-md text-label-md">Laravel</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#6366F1]">data_object</span>
+<span class="font-label-md text-label-md">PHP</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#6366F1]">psychology</span>
+<span class="font-label-md text-label-md">Python</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="section-padding" id="skills">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Technical Arsenal</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tools and technologies I use to build digital excellence.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-stack-md">
+<!-- Skill Card -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">developer_board</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Laravel</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Framework</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">integration_instructions</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">PHP</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Language</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">code</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Python</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Data Science</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">css</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tailwind</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">UI Styling</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">database</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">SQL</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Database</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">visibility</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">OpenCV</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Computer Vision</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">table_chart</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Excel</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Analysis</p>
+</div>
+</div>
+<div class="glass-card p-stack-lg rounded-xl flex flex-col items-center gap-4 text-center group">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#6366F1]/10 group-hover:bg-[#6366F1]/20 transition-colors">
+<span class="material-symbols-outlined text-[#6366F1]">analytics</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">PowerBI</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Visuals</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="section-padding bg-surface-container" id="projects">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Featured Projects</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">A selection of my best work in development and data.</p>
+</div>
+<a class="text-[#6366F1] font-label-md hover:underline inline-flex items-center gap-2" href="#">
+                    View all projects <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div class="glass-card rounded-2xl overflow-hidden group">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated dashboard UI for a staff management application named Staffy. The interface features clean typography, elegant charts showing employee performance, and a sleek sidebar navigation. The design utilizes a dark theme with electric indigo accents and soft glassmorphism effects, highlighting professional-grade full-stack development skills." src="porto1.png"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">Laravel</span>
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">Tailwind</span>
+</div>
+</div>
+<div class="p-stack-lg space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">StudioBook - Booking Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            A comprehensive booking management system for studios, featuring real-time scheduling, user-friendly interfaces, and robust backend support.
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-white/5">
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">code</span> GitHub
+                            </a>
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">launch</span> Live Demo
+                            </a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card rounded-2xl overflow-hidden group">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A computer vision application interface demonstrating traffic light detection in real-time. A night-time city street scene is visible with bounding boxes and glowing green/red indicators around traffic lights. The UI overlay shows confidence scores and detection logs in a clean, data-centric layout with Electric Indigo and neon green colors on a dark base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfWdp1lcXFGBn72yLeci5HkNvuYTcgMJtTqQMa8zw4B8FkwaG0CA_R_8hESWMoyd1b9W0jEb8RYEkKM3l7Xn5O3syFURjsUpUO8qF5CEz55QSnNafWzUrLJN7i3-MVPUYMejwMleeRc4XIPqj-rnxbOSKqhI_pr9ToTYLbTpKBtCLjBpSXdSayU3NFHY2UAxuoX-_1NshwClrJTDQbgpyiWnogfVXQ_0TQ2JbtV8w89J6nz0HDsg"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">Python</span>
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">OpenCV</span>
+</div>
+</div>
+<div class="p-stack-lg space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Traffic Light Detection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            Advanced computer vision model capable of detecting and classifying traffic lights in dynamic urban environments.
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-white/5">
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">code</span> GitHub
+                            </a>
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span> Demo
+                            </a>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-card rounded-2xl overflow-hidden group">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-performance data analysis dashboard displaying complex datasets through interactive PowerBI visualizations. The layout includes heatmaps, trend lines, and KPI cards with elegant shadows and deep blue gradients. The overall aesthetic is professional, modern, and data-heavy, showing mastery over business intelligence tools and large-scale data processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmZC2yhM3VPIjPeGb6MQM1IbzoDkS9vDTCg1kT4zYB0B1HF0QL6nqkrgRc8aCSHdwyDP0GnMFcBpsqqhkwjp85vacZ9U3k_AKAUxBVlMlzhlhhbNFII47qECootCR8OymZzCylUuiS44DAPBhmejA6oTVr0jqyyOHQb4ZghBCpjmaBIiBtSEzUJPHO-1X1mwyFbMfZIQ3v7F-XycmchnfX5mf2hoBvaFivN3Wt1OTUpWcQ27RtYA"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">Excel</span>
+<span class="px-3 py-1 bg-surface-container/80 backdrop-blur-md rounded-full font-label-md text-label-md text-on-surface border border-white/10">PowerBI</span>
+</div>
+</div>
+<div class="p-stack-lg space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Data Analysis Dashboard</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            Interactive business intelligence dashboard providing deep insights into sales trends and operational efficiency.
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-white/5">
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">database</span> Case Study
+                            </a>
+<a class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span> Live Link
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="section-padding relative overflow-hidden" id="contact">
+<div class="max-w-4xl mx-auto px-gutter relative z-10">
+<div class="glass-card p-10 md:p-16 rounded-[2.5rem] border border-white/10">
+<div class="text-center mb-12 space-y-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Let's Collaborate</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+                        Have a project in mind or just want to say hi? I'm always open to discussing new opportunities.
+                    </p>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Full Name</label>
+<input id="name" class="w-full bg-[#0F172A] border-white/10 rounded-xl px-4 py-3 text-on-surface focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] transition-all outline-none" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Email Address</label>
+<input id="email" class="w-full bg-[#0F172A] border-white/10 rounded-xl px-4 py-3 text-on-surface focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] transition-all outline-none" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Message</label>
+<textarea id="message" class="w-full bg-[#0F172A] border-white/10 rounded-xl px-4 py-3 text-on-surface focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] transition-all outline-none" placeholder="Tell me about your project..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-[#6366F1] text-white font-bold rounded-xl glow-button flex items-center justify-center gap-2" type="submit">
+                        Send Message <span class="material-symbols-outlined">send</span>
+</button>
+</form>
+<div class="mt-12 pt-8 border-t border-white/5 flex flex-wrap justify-center gap-8">
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span> alfanassyura@gmail.com
+                    </a>
+<div class="flex gap-6">
+<a class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:text-secondary" href="#"><span class="material-symbols-outlined">link</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:text-secondary" href="#"><span class="material-symbols-outlined">terminal</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:text-secondary" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative bg -->
+<div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#6366F1]/5 blur-[120px] rounded-full -mb-64 -mr-64"></div>
+</section>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-stack-md px-gutter py-stack-lg max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Alfan Zuhdi Assyura</span>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 Alfan Zuhdi Assyura. Built with Precision.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="https://github.com/alfanassyura14">GitHub</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="https://www.linkedin.com/in/alfanzuhdiassyura/">LinkedIn</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors inline-flex items-center gap-1" href="#home">
+                    Back to Top <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll spy for active nav link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-bold', 'after:content-[\'\']', 'after:block', 'after:w-1', 'after:h-1', 'after:bg-primary', 'after:mx-auto', 'after:rounded-full');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-on-surface-variant');
+                    link.classList.add('text-primary', 'font-bold', 'after:content-[\'\']', 'after:block', 'after:w-1', 'after:h-1', 'after:bg-primary', 'after:mx-auto', 'after:rounded-full');
+                }
+            });
+        });
+
+        // Mobile menu toggle logic
+        const mobileToggle = document.querySelector('button.md\\:hidden');
+        const desktopLinks = document.querySelector('.hidden.md\\:flex');
+        
+        // This is a placeholder for actual menu implementation
+        mobileToggle?.addEventListener('click', () => {
+            console.log('Toggle menu');
+        });
+
+        document.querySelector("form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            const subject = encodeURIComponent(`Let's Collaborate | ${fullName}`);
+
+            const body = encodeURIComponent(`
+            Name: ${fullName}
+            Email: ${email}
+
+            Message:
+            ${message}
+                `);
+
+            window.open(
+                `https://mail.google.com/mail/?view=cm&fs=1&to=alfanassyura@gmail.com&su=${subject}&body=${body}`,
+                "_blank"
+            );
+        });
+    </script>
+</body></html>
