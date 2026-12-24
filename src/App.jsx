@@ -55,7 +55,7 @@ function Beranda() {
         <h1>{depan} <span>{belakang.join(' ')}</span></h1>
         <p className="peran">Seorang <em>{profil.peran}</em></p>
         <p className="ringkas">{profil.ringkas}</p>
-        <p className="mono info"><span><MapPin />{profil.lokasi}</span><span><CodeXml />{profil.status}</span></p>
+        <p className="mono info">{profil.lokasi && <span><MapPin />{profil.lokasi}</span>}{profil.status && <span><CodeXml />{profil.status}</span>}</p>
         <div className="aksi">
           <a className="tombol" href="#portofolio">Lihat Proyek <ArrowUpRight /></a>
           <a className="tombol garis" href="#kontak">Kontak Saya <ArrowRight /></a>
@@ -144,7 +144,7 @@ export default function App() {
                 {bidang.map((b) => <li key={b}><Check />{b}</li>)}
               </ul>
             </div>
-            <div className="bulat muncul"><img src={foto} alt="" loading="lazy" /><span className="mono">{profil.status}</span></div>
+            <div className="bulat muncul"><img src={foto} alt="" loading="lazy" />{profil.status && <span className="mono">{profil.status}</span>}</div>
           </div>
           <Perjalanan judul="Perjalanan" sorot="Karier" data={pengalaman} />
           <Perjalanan judul="Perjalanan" sorot="Pendidikan" data={pendidikan} />
